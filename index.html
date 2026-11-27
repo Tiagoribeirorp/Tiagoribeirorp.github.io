@@ -369,7 +369,11 @@ const label=()=>hot.map((h,g)=>groups[g].items[h]).join(' → ');
 const setCap=()=>{const f=cur>=0?flows[cur]:null;
   cap.innerHTML=f?`<b>${esc(f[0])}.</b> ${esc(f[2])}`:`<b>Rota montada por você:</b> ${esc(label())}. <span>Clique em outra etapa para mudar o fluxo.</span>`;
   chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.f===cur)));};
-let t0=performance.now();
+let t0=performance.now(),raf=0;
+const moveTok=()=>{const p=s.querySelector('#hotp'),c=s.querySelector('#tok');if(!p||!c)return 1;
+  const f=Math.min(1,(performance.now()-t0)/DUR),e=f<.5?2*f*f:1-((-2*f+2)**2)/2,pt=p.getPointAtLength(p.getTotalLength()*e);
+  c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('visibility','visible');return f;};
+const loop=()=>{cancelAnimationFrame(raf);const step=()=>{if(moveTok()<1)raf=requestAnimationFrame(step);};raf=requestAnimationFrame(step);};
 const draw=()=>{
   const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
   const vert=W<600;const nodes=[];let out='';
@@ -398,9 +402,9 @@ const draw=()=>{
   const fs=W<420?13:W<760?14:15;
   const boxes=nodes.map(n=>{const on=hot[n.gi]===n.i,k=n.gi+'-'+n.i;
     return `<g class="nd" data-k="${k}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${esc(groups[n.gi].t+': '+n.t)}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10" fill="${on?'#1b2f66':'#13285a'}" stroke="${on?'var(--mag)':'#3d5294'}" stroke-width="${on?2:1}"/><circle cx="${n.x+16}" cy="${n.y+n.h/2}" r="4" fill="${on?'var(--mag)':'#6f86c9'}"/><text x="${n.x+30}" y="${n.y+n.h/2+5}" fill="#fff" font-size="${fs}" font-weight="${on?600:500}" pointer-events="none">${esc(n.t)}</text></g>`;}).join('');
-  const tok=reduce?'':`<circle class="tok" r="6" fill="#fff" stroke="var(--mag)" stroke-width="3" pointer-events="none"><animateMotion id="mv" dur="${DUR/1000}s" begin="indefinite" fill="freeze"><mpath href="#hotp"/></animateMotion></circle>`;
+  const tok=reduce?'':`<circle id="tok" class="tok" r="6" fill="#fff" stroke="var(--mag)" stroke-width="3" pointer-events="none" visibility="hidden"/>`;
   s.innerHTML=out+lines+tok+boxes;
-  if(!reduce){const m=s.querySelector('#mv');if(m&&m.beginElementAt)m.beginElementAt(-(performance.now()-t0)/1000);}
+  moveTok();
   if(focusK){const el=s.querySelector(`[data-k="${focusK}"]`);el&&el.focus({preventScroll:true});focusK=null;}
 };
 const clear=()=>{tm.forEach(clearTimeout);tm=[];};
@@ -413,7 +417,7 @@ const showPop=()=>{const f=cur>=0?flows[cur]:null,items=f?f[3]:byOut[hot[2]];
   pop.innerHTML=`<button type="button" class="x" aria-label="Fechar">×</button><h4>O que dá para construir</h4><div class="rt">${esc(f?f[0]:label())}</div><ul>${items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="tm"></div>`;
   pop.style.setProperty('--t',SHOW+'ms');pop.hidden=false;place();
   requestAnimationFrame(()=>requestAnimationFrame(()=>pop.classList.add('on')));};
-const run=(isAuto)=>{clear();pop.classList.remove('on');pop.hidden=true;t0=performance.now();draw();
+const run=(isAuto)=>{clear();pop.classList.remove('on');pop.hidden=true;t0=performance.now();draw();if(!reduce)loop();
   tm.push(setTimeout(()=>{showPop();
     tm.push(setTimeout(()=>{hidePop();
       if(isAuto)tm.push(setTimeout(()=>pick((cur+1)%flows.length,true),700));
