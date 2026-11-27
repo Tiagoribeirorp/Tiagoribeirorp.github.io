@@ -1,4 +1,4 @@
-# Tiago Ribeiro · Dados e engenharia de soluções
+# Tiago Ribeiro · Engenharia de Soluções, Dados e Tecnologia
 
 Site pessoal e portfólio, publicado com GitHub Pages.
 
@@ -6,20 +6,22 @@ Site pessoal e portfólio, publicado com GitHub Pages.
 
 ## Sobre
 
-Profissional de dados com atuação de ponta a ponta: integro fontes, construo pipelines ETL/ELT e entrego as ferramentas que as equipes usam para decidir, como dashboards, APIs, automações e aplicações com IA. Também tenho experiência em engenharia de soluções, do entendimento do problema de negócio até a entrega do produto funcionando.
+Atuo com engenharia de soluções e tenho uma base forte em dados: entendo o problema de quem vai usar, desenho a arquitetura, integro as fontes e entrego a solução funcionando, seja uma API, um pipeline em nuvem, um dashboard ou uma automação com IA.
+
+Fui professor de ciências exatas de 2013 a 2019, principalmente de química e também de física e matemática, e trabalhei bastante com tecnologia educacional. Conheço o ecossistema escolar do aluno ao diretor, e as plataformas de ensino e gestão que sustentam essa rotina.
 
 ## O que tem no site
 
 - **Pipeline interativa:** um diagrama de fontes → processamento → entrega com fluxos reais do meu trabalho. Clique em um fluxo ou monte a sua rota e veja o que dá para construir com ela.
-- **Resumo profissional:** as quatro frentes em que atuo (engenharia de dados, engenharia de soluções, BI e analytics, IA aplicada).
-- **Trajetória:** linha do tempo das experiências desde 2017.
+- **Resumo profissional:** engenharia de soluções em destaque, mais tecnologia educacional, engenharia de dados, BI e analytics e IA aplicada.
+- **Trajetória:** linha do tempo das experiências desde 2013, começando pela sala de aula.
 - **Apps de dados:** dashboards e ferramentas em Streamlit feitos para clientes reais.
 - **Projetos no GitHub:** destaques e estudos, de microsserviços a análise geoespacial.
 - **Formação, certificações e contato.**
 
 ## Stack principal
 
-`Python` · `SQL` · `Pandas` · `Streamlit` · `Power BI` · `Azure` · `Microsoft Fabric` · `Databricks` · `AWS` · `FastAPI` · `Django` · `Node.js` · `LangChain`
+`Python` · `SQL` · `Pandas` · `Streamlit` · `Power BI` · `Snowflake` · `Databricks` · `dbt` · `Azure` · `Microsoft Fabric` · `AWS` · `FastAPI` · `Django` · `Node.js` · `LangChain`
 
 ## Sobre o código
 

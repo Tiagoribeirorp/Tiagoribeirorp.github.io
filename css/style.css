@@ -428,6 +428,19 @@ nav {
   color: var(--soft);
   font-size: 15.5px;
 }
+.pill.big {
+  grid-column: 1 / -1;
+  background: var(--band);
+  border-color: var(--band);
+  color: #fff;
+}
+.pill.big h3 {
+  font-size: 22px;
+}
+.pill.big p {
+  color: #d6ddf0;
+  font-size: 16px;
+}
 
 /* ---------- Trajetória (linha do tempo) ---------- */
 .tl {
@@ -474,8 +487,8 @@ nav {
   height: 28px;
   background: repeating-linear-gradient(
     90deg,
-    transparent 0 calc(10% - 1px),
-    var(--line) calc(10% - 1px) 10%
+    transparent 0 calc(100% / 7 - 1px),
+    var(--line) calc(100% / 7 - 1px) calc(100% / 7)
   );
 }
 .bar {

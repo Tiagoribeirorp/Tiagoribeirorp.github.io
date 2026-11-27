@@ -11,6 +11,7 @@
       (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
     );
   const ic = {
+    edu: '<path d="M2 8l9-4 9 4-9 4zM6 10v4.5c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V10M20 8v5"/>',
     db: '<ellipse cx="11" cy="5" rx="7" ry="3"/><path d="M4 5v12c0 1.7 3.1 3 7 3s7-1.3 7-3V5M4 11c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
     plug: '<path d="M8 2v5M14 2v5M5 7h12v4a6 6 0 0 1-12 0zM11 17v4"/>',
     chart: '<path d="M3 20h17M6 16v-5M11 16V6M16 16v-8"/>',
@@ -20,23 +21,29 @@
     `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="${c || "currentColor"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
 
   // ---------------------------------------------------------
-  // Resumo profissional: as quatro frentes de atuação
+  // Resumo profissional: frentes de atuação (a primeira em destaque)
   // ---------------------------------------------------------
   const pillars = [
     [
-      "db",
-      "Engenharia de dados",
-      "Pipelines ETL/ELT para data warehouse e data lake em Azure, Microsoft Fabric, Databricks e AWS, com modelagem em SQL e PostgreSQL.",
-    ],
-    [
       "plug",
       "Engenharia de soluções",
-      "APIs REST com FastAPI, Django e Node.js para integrar plataformas de mídia, SharePoint e SDKs como o da DJI, automatizando extrações.",
+      "Levantamento de necessidades com as áreas de negócio, desenho de arquitetura e entrega de ponta a ponta. Integro sistemas via APIs REST (FastAPI, Django, Node.js), conectando plataformas de mídia e educação, SharePoint e SDKs de terceiros, sempre pensando em quem vai usar no dia a dia. Acompanho o ciclo completo: apoio técnico na venda, implantação, treinamento e suporte.",
+      1,
+    ],
+    [
+      "edu",
+      "Tecnologia educacional",
+      "Seis anos como professor de química, física e matemática, além da atuação em soluções digitais para escolas. Entendo a rotina de alunos, professores, coordenação e direção, e as plataformas de ensino e gestão que sustentam essa rotina.",
+    ],
+    [
+      "db",
+      "Engenharia de dados",
+      "Pipelines ETL/ELT para data warehouse e lakehouse em Snowflake, Databricks, Azure, Microsoft Fabric e AWS, com transformação e modelagem em dbt e SQL.",
     ],
     [
       "chart",
       "BI e analytics",
-      "Dashboards em Streamlit, Power BI e Looker Studio para KPIs de negócio, campanhas e monitoramento técnico em tempo real.",
+      "Dashboards em Streamlit, Power BI e Looker Studio para KPIs de negócio, campanhas e indicadores de gestão.",
     ],
     [
       "spark",
@@ -47,24 +54,18 @@
   document.getElementById("pillars").innerHTML = pillars
     .map(
       (p) =>
-        `<div class="pill"><h3>${svgI(p[0], "var(--mag)")}${esc(p[1])}</h3><p>${esc(p[2])}</p></div>`,
+        `<div class="pill${p[3] ? " big" : ""}"><h3>${svgI(p[0], "var(--mag)")}${esc(p[1])}</h3><p>${esc(p[2])}</p></div>`,
     )
     .join("");
 
   // ---------------------------------------------------------
-  // Trajetória: linha do tempo de 2017 a 2027
+  // Trajetória: linha do tempo de 2013 a 2027
   // ---------------------------------------------------------
-  const Y0 = 2017,
+  const Y0 = 2013,
     Y1 = 2027,
     pos = (d) => ((d - Y0) / (Y1 - Y0)) * 100;
   const jobs = [
-    [
-      "Professor de educação tecnológica",
-      "Colégio Bento Benedini",
-      2017,
-      2019 + 7 / 12,
-      "2017–2019",
-    ],
+    ["Professor de ciências exatas", "Química, física e matemática", 2013, 2019 + 11 / 12, "2013–2019"],
     ["Analista de tecnologia", "Colégio Bento Benedini", 2017, 2020 + 2 / 12, "2017–2020"],
     [
       "Analista de Soluções Digitais",
@@ -84,7 +85,7 @@
     ["Analista de Dados", "Ideatore Americas", 2025 + 8 / 12, 2026 + 9 / 12, "2025–2026"],
     ["Analista de Dados", "TD SYNNEX", 2026 + 9 / 12, 2026 + 11 / 12, "atual", 1],
   ];
-  document.getElementById("ticks").innerHTML = [2017, 2019, 2021, 2023, 2025, 2027]
+  document.getElementById("ticks").innerHTML = [2013, 2015, 2017, 2019, 2021, 2023, 2025, 2027]
     .map((y) => `<span style="left:${pos(y)}%">${y}</span>`)
     .join("");
   document.getElementById("rows").innerHTML = jobs
@@ -241,14 +242,46 @@
   // Pipeline interativa: fluxos, desenho em SVG, bolinha animada e popup
   // ---------------------------------------------------------
   const groups = [
-    { t: "Fontes", items: ["APIs de mídia", "SharePoint e Excel", "Redes sociais", "Bancos SQL"] },
+    { t: "Fontes", items: ["APIs de mídia", "SharePoint e Excel", "Plataformas de ensino", "Bancos SQL"] },
     {
       t: "Processamento",
-      items: ["Python e Pandas", "Pipelines ETL/ELT", "Azure e Fabric", "Databricks e AWS"],
+      items: ["Python e Pandas", "Pipelines ETL/ELT", "Azure e Fabric", "Snowflake e Databricks"],
     },
     { t: "Entrega", items: ["Dashboards", "APIs REST", "Automação com IA", "Relatórios"] },
   ];
   const flows = [
+    [
+      "Soluções para escolas",
+      [2, 0, 1],
+      "Acompanho a escola do começo ao fim: entendo as necessidades na pré-venda, implanto e integro a solução aos sistemas que ela já usa e sigo no suporte técnico, resolvendo problemas até tudo funcionar no dia a dia.",
+      [
+        "Demonstrações e provas de conceito para escolas e redes de ensino",
+        "Integração entre plataforma de ensino, sistema acadêmico e login único",
+        "Treinamento de professores e equipe para o uso no dia a dia",
+        "Suporte técnico e solução de problemas depois da implantação",
+      ],
+    ],
+    [
+      "Engenharia de dados",
+      [3, 3, 0],
+      "Dados de várias fontes chegam ao Snowflake e ao Databricks, são modelados em camadas com dbt e viram tabelas confiáveis, testadas e documentadas, prontas para BI e análise.",
+      [
+        "Modelagem em camadas com dbt: staging, intermediária e marts",
+        "Data warehouse no Snowflake e lakehouse no Databricks",
+        "Testes de qualidade e documentação dos dados",
+        "Cargas incrementais agendadas e monitoradas",
+      ],
+    ],
+    [
+      "Gestão escolar",
+      [2, 1, 3],
+      "Dados das plataformas de ensino e dos sistemas da escola integrados em indicadores para professores, coordenação e direção.",
+      [
+        "Indicadores de engajamento por turma e aluno",
+        "Relatórios de gestão para coordenação e direção",
+        "Integração entre plataforma de ensino e sistema acadêmico",
+      ],
+    ],
     [
       "Campanhas de mídia",
       [0, 1, 0],
@@ -459,16 +492,17 @@
   };
   const place = () => {
     if (!dn || pop.hidden) return;
-    const ph = pop.offsetHeight,
-      g = 12;
-    let w = dn.vert ? dn.W : Math.max(dn.w, 280),
-      x = dn.vert ? 0 : Math.min(dn.x, dn.W - w),
-      y = dn.y + dn.h + g;
-    if (y + ph > dn.H + 8) y = dn.y - ph - g;
-    if (y < 0) y = Math.max(0, dn.H - ph);
+    const g = 12,
+      w = dn.vert ? dn.W : Math.max(dn.w, 280),
+      x = dn.vert ? 0 : Math.min(dn.x, dn.W - w);
+    // define a largura antes de medir a altura, senão a medida sai errada
+    pop.style.width = w + "px";
+    const ph = pop.offsetHeight;
+    let y = dn.y + dn.h + g; // abaixo da etapa de entrega
+    if (y + ph > dn.H + 8) y = dn.y - ph - g; // senão, acima
+    if (y < 0) y = Math.max(0, dn.H - ph); // senão, encostado no fim do diagrama
     pop.style.left = x + "px";
     pop.style.top = y + "px";
-    pop.style.width = w + "px";
   };
   const showPop = () => {
     const f = cur >= 0 ? flows[cur] : null,
