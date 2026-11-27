@@ -1,441 +1,224 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tiago Ribeiro</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE occasion: a personal portfolio that reads like a confident data-team poster
-   IDEA a pipeline schematic: sources flow through processing into the products Tiago ships
-   PICTURE large live pipeline diagram across the hero, a token travelling one route
-   COLOUR oxford blue band, white panels, magenta for the highlighted route and links; night #070f26
-   TYPE Red Hat Display 700 + Red Hat Text
-   LAYOUT laptop: name and intro across the top, pipeline full width beneath, facts row; phone: stacked, pipeline vertical */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0d1530,#e9edf7);--soft:light-dark(#4a5470,#a9b3cc);--band:#0b1f4b;--panel:light-dark(#f3f5fa,#0e1b3d);--line:light-dark(#d9deea,#22305a);--mag:#e0115f;--magtxt:light-dark(#c20d51,#ff5c95)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-a{color:var(--magtxt);text-decoration-thickness:1px;text-underline-offset:3px}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,4vw,44px)}
-h3{font-size:20px;line-height:1.2}
-p{margin:0}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.hero{background:var(--band);color:#fff;padding-top:20px}
-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-bottom:clamp(28px,4vw,56px)}
-.logo{font:800 18px "Red Hat Display",sans-serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{width:28px;height:28px;border-radius:7px;background:var(--mag);display:grid;place-items:center;font-style:normal;font-size:14px}
-.links{display:flex;flex-wrap:wrap;gap:4px 6px}
-.links a{color:#d6ddf0;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
-.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
-.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 56px;align-items:end}
-.top h1{font-size:clamp(48px,8vw,96px);line-height:.95}
-.role{font:600 clamp(18px,2vw,22px)/1.3 "Red Hat Display",sans-serif;color:#ff8fb6;margin-top:14px}
-.lead{color:#d6ddf0;font-size:17px;max-width:60ch}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1.5px solid rgba(255,255,255,.4);color:#fff}
-.btn.p{background:var(--mag);border-color:var(--mag)}
-.btn:hover,.btn:focus-visible{border-color:#fff}
-.flows{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:clamp(28px,4vw,48px)}
-.fl{color:#b9c3dd;font-size:15px;font-weight:500}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:500 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer}
-.chip:hover{border-color:#fff}
-.chip[aria-pressed=true]{background:var(--mag);border-color:var(--mag)}
-.chip:focus-visible{outline:2px solid #ff8fb6;outline-offset:2px}
-.fig{position:relative;min-height:360px;margin-top:20px}
-.nd{cursor:pointer;outline:none}
-.nd[aria-pressed=false]:hover rect{stroke:#9fb0e6}
-.nd:focus-visible rect{stroke:#ff8fb6;stroke-width:2.5}
-.pop{position:absolute;z-index:2;background:#fff;color:#0d1530;border-radius:14px;padding:16px 18px 18px;box-shadow:0 14px 34px rgba(3,8,26,.45);opacity:0;transform:translateY(8px) scale(.98);transition:opacity .35s,transform .35s;overflow:hidden}
-.pop.on{opacity:1;transform:none}
-.pop h4{margin:0 30px 2px 0;font:700 17px/1.25 "Red Hat Display",sans-serif;letter-spacing:-.01em}
-.pop .rt{font-size:13px;color:#4a5470;margin-bottom:10px}
-.pop ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
-.pop li{display:flex;gap:9px;font-size:15px;line-height:1.35}
-.pop li::before{content:"";flex:none;width:8px;height:8px;margin-top:6px;border-radius:2px;background:var(--mag)}
-.pop .x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;font-size:22px;line-height:1;color:#4a5470;cursor:pointer;border-radius:10px}
-.pop .x:hover,.pop .x:focus-visible{color:#0d1530;background:#f0f2f8}
-.pop .tm{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--mag);transform-origin:left;transform:scaleX(1)}
-.pop.on .tm{transform:scaleX(0);transition:transform var(--t,5s) linear}
-@media(prefers-reduced-motion:reduce){.pop{transition:none}.pop.on .tm{transition:none}}
-.cap{margin-top:18px;color:#d6ddf0;font-size:16px;min-height:3.2em;max-width:80ch}
-.cap b{color:#fff}
-.cap span{color:#b9c3dd}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
-.fig text{font-family:"Red Hat Text",sans-serif}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;margin-top:clamp(28px,4vw,48px);border-top:1px solid rgba(255,255,255,.2)}
-.facts div{padding:18px 16px 0 0}
-.facts b{display:block;font:700 clamp(30px,4vw,42px)/1 "Red Hat Display",sans-serif;color:#fff;white-space:nowrap}
-.facts span{color:#b9c3dd;font-size:15px}
-.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px 56px;align-items:end;margin-bottom:32px}
-.sec-head p{color:var(--soft);font-size:17px;max-width:62ch}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 56px}
-.about .txt p+p{margin-top:14px}
-.about .txt p{font-size:17px;max-width:62ch}
-.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.pill{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
-.pill h3{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.pill svg{flex:none}
-.pill p{color:var(--soft);font-size:15.5px}
-.tl{border:1px solid var(--line);border-radius:14px;padding:20px clamp(14px,2vw,24px);background:var(--panel)}
-.years,.row{display:grid;grid-template-columns:15em minmax(0,1fr);gap:16px;align-items:center}
-.years{margin-bottom:6px}
-.ticks{position:relative;height:20px;font-size:13px;color:var(--soft)}
-.ticks span{position:absolute;transform:translateX(-50%)}
-.row{padding:10px 0;border-top:1px solid var(--line)}
-.row .who b{display:block;font-weight:600;line-height:1.3}
-.row .who span{color:var(--soft);font-size:14px}
-.track{position:relative;height:28px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--line) calc(10% - 1px) 10%)}
-.bar{position:absolute;top:4px;height:20px;border-radius:5px;background:var(--band)}
-:root[data-theme=dark] .bar{background:#6f86c9}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar{background:#6f86c9}}
-.bar.now,:root .bar.now{background:var(--mag)!important}
-.bar em{position:absolute;left:calc(100% + 8px);top:0;line-height:20px;font-size:13px;font-style:normal;color:var(--soft);white-space:nowrap}
-.bar.r em{left:auto;right:calc(100% + 8px)}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.mini .k{display:block;font-size:13px;line-height:1.3}
-.card{border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
-.card .k{font-size:14px;color:var(--soft);font-weight:500}
-.card p{color:var(--soft);font-size:15.5px;flex:1}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:13px;padding:3px 9px;border-radius:6px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
-.card a.go{font-weight:600;display:inline-flex;align-items:center;min-height:44px}
-.apps{background:var(--panel);border-block:1px solid var(--line)}
-.app-group+.app-group{margin-top:28px}
-.app-group h3{margin-bottom:12px;font-size:18px;color:var(--soft);font-weight:600}
-.mini{display:flex;align-items:center;gap:12px}
-.mini svg{flex:none}
-.note{font-size:14px;color:var(--soft);margin-top:16px}
-.more{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
-.more a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
-.more a span{color:var(--soft);font-size:14px;text-align:right}
-.more a:hover b,.more a:focus-visible b{color:var(--magtxt)}
-.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
-.list div{padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
-.list b{font-weight:600}
-.list span{color:var(--soft);font-size:15px;white-space:nowrap}
-.list small{display:block;color:var(--soft);font-size:15px}
-footer{background:var(--band);color:#fff}
-footer .top{align-items:start}
-footer h2{color:#fff}
-footer p{color:#d6ddf0;margin-top:12px;font-size:17px}
-.contact a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.2);color:#fff;text-decoration:none;font-weight:600}
-.contact a span{color:#b9c3dd;font-weight:400;overflow-wrap:anywhere;text-align:right}
-.contact a:hover span,.contact a:focus-visible span{color:#ff8fb6}
-.copy{margin-top:40px;color:#8f9bbb;font-size:14px}
-a:focus-visible,.btn:focus-visible{outline:2px solid #ff8fb6;outline-offset:2px}
-@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3,.more{grid-template-columns:repeat(2,minmax(0,1fr))}.about,.sec-head{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:720px){.top,.edu{grid-template-columns:minmax(0,1fr)}.years,.row{grid-template-columns:minmax(0,1fr);gap:6px}.years .sp{display:none}}
-@media(max-width:600px){.grid3,.grid4,.more,.pillars{grid-template-columns:minmax(0,1fr)}.fig{min-height:600px}.links a{padding:10px 8px;font-size:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tok{display:none}}
-</style>
-</head>
-<body>
-
-<header class="hero band">
-  <div class="wrap">
-    <nav aria-label="Principal">
-      <a class="logo" href="#inicio"><i>TR</i>Tiago Ribeiro</a>
-      <div class="links">
-        <a href="#sobre">Sobre</a>
-        <a href="#trajetoria">Trajetória</a>
-        <a href="#apps">Apps de dados</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#contato">Contato</a>
-      </div>
-    </nav>
-    <div class="top" id="inicio">
-      <div>
-        <h1>Tiago Ribeiro</h1>
-        <p class="role">Dados e engenharia de soluções</p>
-      </div>
-      <div>
-        <p class="lead">Trabalho com dados de ponta a ponta. Conecto as fontes, construo os pipelines e entrego as ferramentas que as equipes usam para decidir: dashboards, APIs, automações e aplicações com IA.</p>
-        <div class="cta">
-          <a class="btn p" href="#projetos">Ver projetos</a>
-          <a class="btn" href="#contato">Entrar em contato</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tiago Ribeiro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="hero band">
+      <div class="wrap">
+        <nav aria-label="Principal">
+          <a class="logo" href="#inicio"><i>TR</i>Tiago Ribeiro</a>
+          <div class="links">
+            <a href="#sobre">Sobre</a>
+            <a href="#trajetoria">Trajetória</a>
+            <a href="#apps">Apps de dados</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#contato">Contato</a>
+          </div>
+        </nav>
+        <div class="top" id="inicio">
+          <div>
+            <h1>Tiago Ribeiro</h1>
+            <p class="role">Dados e engenharia de soluções</p>
+          </div>
+          <div>
+            <p class="lead">
+              Trabalho com dados de ponta a ponta. Conecto as fontes, construo os pipelines e
+              entrego as ferramentas que as equipes usam para decidir: dashboards, APIs, automações
+              e aplicações com IA.
+            </p>
+            <div class="cta">
+              <a class="btn p" href="#projetos">Ver projetos</a>
+              <a class="btn" href="#contato">Entrar em contato</a>
+            </div>
+          </div>
+        </div>
+        <div class="flows">
+          <span class="fl">Veja um fluxo real:</span>
+          <div class="chips" id="chips" role="group" aria-label="Fluxos de exemplo"></div>
+        </div>
+        <div class="fig" id="pipe">
+          <svg
+            id="pipesvg"
+            aria-label="Diagrama interativo do fluxo de dados: fontes, processamento e entrega"
+          ></svg>
+          <div class="pop" id="pop" role="status" aria-live="polite" hidden></div>
+        </div>
+        <p class="cap" id="cap" aria-live="polite"></p>
+        <div class="facts">
+          <div><b>4+ anos</b><span>atuando com dados</span></div>
+          <div><b>9 anos</b><span>em tecnologia, desde 2017</span></div>
+          <div><b>7 apps</b><span>publicados no Streamlit</span></div>
+          <div><b>15</b><span>repositórios próprios no GitHub</span></div>
         </div>
       </div>
-    </div>
-    <div class="flows">
-      <span class="fl">Veja um fluxo real:</span>
-      <div class="chips" id="chips" role="group" aria-label="Fluxos de exemplo"></div>
-    </div>
-    <div class="fig" id="pipe"><svg id="pipesvg" aria-label="Diagrama interativo do fluxo de dados: fontes, processamento e entrega"></svg><div class="pop" id="pop" role="status" aria-live="polite" hidden></div></div>
-    <p class="cap" id="cap" aria-live="polite"></p>
-    <div class="facts">
-      <div><b>4+ anos</b><span>atuando com dados</span></div>
-      <div><b>9 anos</b><span>em tecnologia, desde 2017</span></div>
-      <div><b>7 apps</b><span>publicados no Streamlit</span></div>
-      <div><b>15</b><span>repositórios próprios no GitHub</span></div>
-    </div>
-  </div>
-</header>
+    </header>
 
-<main>
-<section class="band" id="sobre">
-  <div class="wrap about">
-    <div class="txt">
-      <h2 style="margin-bottom:20px">Resumo profissional</h2>
-      <p>Sou um profissional de dados com atuação ampla: análise, engenharia e visualização. Transformo dados brutos de várias plataformas em estruturas confiáveis e prontas para análise, e uso esses dados para apoiar decisões de negócio.</p>
-      <p>Também tenho experiência em engenharia de soluções. Entendo o problema de quem vai usar, desenho a arquitetura e entrego o produto funcionando, seja um pipeline em nuvem, uma API de integração ou um painel que o cliente acessa todo dia.</p>
-      <p>Já atuei em educação, drones e agricultura de precisão, agências de marketing e distribuição de tecnologia. Hoje sou Analista de Dados na TD SYNNEX e sigo estudando computação quântica em uma pós-graduação.</p>
-    </div>
-    <div class="pillars" id="pillars"></div>
-  </div>
-</section>
+    <main>
+      <section class="band" id="sobre">
+        <div class="wrap about">
+          <div class="txt">
+            <h2 style="margin-bottom: 20px">Resumo profissional</h2>
+            <p>
+              Sou um profissional de dados com atuação ampla: análise, engenharia e visualização.
+              Transformo dados brutos de várias plataformas em estruturas confiáveis e prontas para
+              análise, e uso esses dados para apoiar decisões de negócio.
+            </p>
+            <p>
+              Também tenho experiência em engenharia de soluções. Entendo o problema de quem vai
+              usar, desenho a arquitetura e entrego o produto funcionando, seja um pipeline em
+              nuvem, uma API de integração ou um painel que o cliente acessa todo dia.
+            </p>
+            <p>
+              Já atuei em educação, drones e agricultura de precisão, agências de marketing e
+              distribuição de tecnologia. Hoje sou Analista de Dados na TD SYNNEX e sigo estudando
+              computação quântica em uma pós-graduação.
+            </p>
+          </div>
+          <div class="pillars" id="pillars"></div>
+        </div>
+      </section>
 
-<section class="band" id="trajetoria" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Trajetória</h2>
-      <p>Da infraestrutura e do ensino de tecnologia para a análise e a engenharia de dados, sempre construindo soluções para quem está na operação.</p>
-    </div>
-    <div class="tl">
-      <div class="years"><span class="sp"></span><div class="ticks" id="ticks"></div></div>
-      <div id="rows"></div>
-    </div>
-  </div>
-</section>
+      <section class="band" id="trajetoria" style="padding-top: 0">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Trajetória</h2>
+            <p>
+              Da infraestrutura e do ensino de tecnologia para a análise e a engenharia de dados,
+              sempre construindo soluções para quem está na operação.
+            </p>
+          </div>
+          <div class="tl">
+            <div class="years">
+              <span class="sp"></span>
+              <div class="ticks" id="ticks"></div>
+            </div>
+            <div id="rows"></div>
+          </div>
+        </div>
+      </section>
 
-<section class="band apps" id="apps">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Apps de dados</h2>
-      <p>Dashboards e ferramentas em Streamlit feitos para clientes reais, publicados no Streamlit Community Cloud. Alguns pedem login do cliente, e os que estão parados podem levar alguns segundos para acordar.</p>
-    </div>
-    <div id="appgroups"></div>
-    <p class="note">Todos os apps estão no meu perfil: <a href="https://share.streamlit.io/user/tiagoribeirorp">share.streamlit.io/user/tiagoribeirorp</a></p>
-  </div>
-</section>
+      <section class="band apps" id="apps">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Apps de dados</h2>
+            <p>
+              Dashboards e ferramentas em Streamlit feitos para clientes reais, publicados no
+              Streamlit Community Cloud. Alguns pedem login do cliente, e os que estão parados podem
+              levar alguns segundos para acordar.
+            </p>
+          </div>
+          <div id="appgroups"></div>
+          <p class="note">
+            Todos os apps estão no meu perfil:
+            <a href="https://share.streamlit.io/user/tiagoribeirorp"
+              >share.streamlit.io/user/tiagoribeirorp</a
+            >
+          </p>
+        </div>
+      </section>
 
-<section class="band" id="projetos">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Projetos no GitHub</h2>
-      <p>Projetos próprios e estudos que mostram como eu trabalho: arquitetura, integração, dados geoespaciais e IA aplicada.</p>
-    </div>
-    <div class="grid3" id="repos"></div>
-    <div class="more" id="more"></div>
-  </div>
-</section>
+      <section class="band" id="projetos">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Projetos no GitHub</h2>
+            <p>
+              Projetos próprios e estudos que mostram como eu trabalho: arquitetura, integração,
+              dados geoespaciais e IA aplicada.
+            </p>
+          </div>
+          <div class="grid3" id="repos"></div>
+          <div class="more" id="more"></div>
+        </div>
+      </section>
 
-<section class="band" style="padding-top:0">
-  <div class="wrap edu">
-    <div>
-      <h2 style="margin-bottom:16px">Formação</h2>
-      <div class="list">
-        <div><p><b>Pós-graduação em Computação Quântica</b><small>Universidade Anhembi Morumbi</small></p><span>2026</span></div>
-        <div><p><b>Ciência de Dados, Matemática e Ciência da Computação</b><small>Universidade Cruzeiro do Sul</small></p><span>2020–2022</span></div>
-        <div><p><b>Licenciatura em Química</b><small>Uniseb</small></p><span>2009–2011</span></div>
+      <section class="band" style="padding-top: 0">
+        <div class="wrap edu">
+          <div>
+            <h2 style="margin-bottom: 16px">Formação</h2>
+            <div class="list">
+              <div>
+                <p>
+                  <b>Pós-graduação em Computação Quântica</b
+                  ><small>Universidade Anhembi Morumbi</small>
+                </p>
+                <span>2026</span>
+              </div>
+              <div>
+                <p>
+                  <b>Ciência de Dados, Matemática e Ciência da Computação</b
+                  ><small>Universidade Cruzeiro do Sul</small>
+                </p>
+                <span>2020–2022</span>
+              </div>
+              <div>
+                <p><b>Licenciatura em Química</b><small>Uniseb</small></p>
+                <span>2009–2011</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2 style="margin-bottom: 16px">Certificações</h2>
+            <div class="list">
+              <div>
+                <p><b>AZ-900: Microsoft Azure Fundamentals</b><small>Microsoft</small></p>
+              </div>
+              <div>
+                <p>
+                  <b>AWS Data Lake: processamento com AWS Glue</b
+                  ><small>Análise com Athena e QuickSight</small>
+                </p>
+              </div>
+              <div>
+                <p><b>Get Started with Looker</b><small>Skill Badge, Google Cloud</small></p>
+              </div>
+              <div>
+                <p><b>Padrões de API: do HTTP à modelagem de APIs</b></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="band" id="contato">
+      <div class="wrap">
+        <div class="top">
+          <div>
+            <h2>Vamos conversar</h2>
+            <p>
+              Projetos de dados, integrações, dashboards ou automações: me chame para trocar uma
+              ideia.
+            </p>
+          </div>
+          <div class="contact">
+            <a href="mailto:tiagoribeirodev@gmail.com"
+              >E-mail <span>tiagoribeirodev@gmail.com</span></a
+            >
+            <a href="https://www.linkedin.com/in/engtiago-ribeiro/"
+              >LinkedIn <span>linkedin.com/in/engtiago-ribeiro</span></a
+            >
+            <a href="https://github.com/Tiagoribeirorp"
+              >GitHub <span>github.com/Tiagoribeirorp</span></a
+            >
+            <a href="https://share.streamlit.io/user/tiagoribeirorp"
+              >Streamlit <span>share.streamlit.io/user/tiagoribeirorp</span></a
+            >
+          </div>
+        </div>
+        <p class="copy">Ribeirão Preto, São Paulo, Brasil · Tiago Ribeiro, 2026</p>
       </div>
-    </div>
-    <div>
-      <h2 style="margin-bottom:16px">Certificações</h2>
-      <div class="list">
-        <div><p><b>AZ-900: Microsoft Azure Fundamentals</b><small>Microsoft</small></p></div>
-        <div><p><b>AWS Data Lake: processamento com AWS Glue</b><small>Análise com Athena e QuickSight</small></p></div>
-        <div><p><b>Get Started with Looker</b><small>Skill Badge, Google Cloud</small></p></div>
-        <div><p><b>Padrões de API: do HTTP à modelagem de APIs</b></p></div>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
+    </footer>
 
-<footer class="band" id="contato">
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <h2>Vamos conversar</h2>
-        <p>Projetos de dados, integrações, dashboards ou automações: me chame para trocar uma ideia.</p>
-      </div>
-      <div class="contact">
-        <a href="mailto:tiagoribeirodev@gmail.com">E-mail <span>tiagoribeirodev@gmail.com</span></a>
-        <a href="https://www.linkedin.com/in/engtiago-ribeiro/">LinkedIn <span>linkedin.com/in/engtiago-ribeiro</span></a>
-        <a href="https://github.com/Tiagoribeirorp">GitHub <span>github.com/Tiagoribeirorp</span></a>
-        <a href="https://share.streamlit.io/user/tiagoribeirorp">Streamlit <span>share.streamlit.io/user/tiagoribeirorp</span></a>
-      </div>
-    </div>
-    <p class="copy">Ribeirão Preto, São Paulo, Brasil · Tiago Ribeiro, 2026</p>
-  </div>
-</footer>
-
-<script>
-{
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ic={
-  db:'<ellipse cx="11" cy="5" rx="7" ry="3"/><path d="M4 5v12c0 1.7 3.1 3 7 3s7-1.3 7-3V5M4 11c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
-  plug:'<path d="M8 2v5M14 2v5M5 7h12v4a6 6 0 0 1-12 0zM11 17v4"/>',
-  chart:'<path d="M3 20h17M6 16v-5M11 16V6M16 16v-8"/>',
-  spark:'<path d="M11 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>'
-};
-const svgI=(k,c)=>`<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="${c||'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
-
-const pillars=[
-  ['db','Engenharia de dados','Pipelines ETL/ELT para data warehouse e data lake em Azure, Microsoft Fabric, Databricks e AWS, com modelagem em SQL e PostgreSQL.'],
-  ['plug','Engenharia de soluções','APIs REST com FastAPI, Django e Node.js para integrar plataformas de mídia, SharePoint e SDKs como o da DJI, automatizando extrações.'],
-  ['chart','BI e analytics','Dashboards em Streamlit, Power BI e Looker Studio para KPIs de negócio, campanhas e monitoramento técnico em tempo real.'],
-  ['spark','IA aplicada','LLMs e LangChain para automatizar processos e ampliar a análise, com projetos usando OpenAI e embeddings do Gemini.']
-];
-document.getElementById('pillars').innerHTML=pillars.map(p=>`<div class="pill"><h3>${svgI(p[0],'var(--mag)')}${esc(p[1])}</h3><p>${esc(p[2])}</p></div>`).join('');
-
-/* timeline */
-const Y0=2017,Y1=2027,pos=d=>(d-Y0)/(Y1-Y0)*100;
-const jobs=[
-  ['Professor de educação tecnológica','Colégio Bento Benedini',2017,2019+7/12,'2017–2019'],
-  ['Analista de tecnologia','Colégio Bento Benedini',2017,2020+2/12,'2017–2020'],
-  ['Analista de Soluções Digitais','Conexia Educação',2020+3/12,2021+11/12,'2020–2021'],
-  ['Analista de Dados','Dronecenter Tecnologia',2022,2023+10/12,'2022–2023'],
-  ['Analista de Soluções Digitais','Conexia Educação',2024+3/12,2025+8/12,'2024–2025'],
-  ['Analista de Dados','Ideatore Americas',2025+8/12,2026+9/12,'2025–2026'],
-  ['Analista de Dados','TD SYNNEX',2026+9/12,2026+11/12,'atual',1]
-];
-document.getElementById('ticks').innerHTML=[2017,2019,2021,2023,2025,2027].map(y=>`<span style="left:${pos(y)}%">${y}</span>`).join('');
-document.getElementById('rows').innerHTML=jobs.map(j=>{
-  const l=pos(j[2]),w=Math.max(pos(j[3])-l,1.4),r=l+w>80;
-  return `<div class="row"><div class="who"><b>${esc(j[0])}</b><span>${esc(j[1])}</span></div><div class="track"><div class="bar${j[5]?' now':''}${r?' r':''}" style="left:${l}%;width:${w}%"><em>${esc(j[4])}</em></div></div></div>`;
-}).join('');
-
-/* streamlit apps */
-const appIcon='<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="var(--band)"/><path d="M9 25h18M12 21v-5M17 21v-9M22 21v-6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="27" cy="10" r="3" fill="var(--mag)"/></svg>';
-const apps=[
-  ['TD SYNNEX Brasil e Sucos Spres','grid3',[
-    ['TD SYNNEX','TD SYNNEX Dashboard','Quarterly Business Review com análise de performance por trimestre e ano fiscal (FY25 e FY26).','https://tdsqbr.streamlit.app',['Streamlit','Plotly','QBR']],
-    ['TD SYNNEX','Investment Calculator','Calculadora de investimento para planejamento de verba junto a parceiros.','https://calculatortds.streamlit.app',['Streamlit','Planejamento']],
-    ['Sucos Spres','Gestão Mídia Pro','Portal com login para gestão de mídia e acompanhamento do orçamento de campanhas.','https://spres-dashboard-midia.streamlit.app',['Streamlit','Mídia','Orçamento']]
-  ]],
-  ['Sicoob Cocred','grid4',[
-    ['Sicoob Cocred','Cocred Campanhas','Análise consolidada de campanhas de mídia ON, OFF e orgânica, com carga de planilha e edição.','https://relatorio-campanhas-cocred-6txrz7sa5tz8kwav6vfire.streamlit.app',['Streamlit','Campanhas']],
-    ['Sicoob Cocred','Dashboard de Campanhas','Painel conectado ao Excel Online do SharePoint com autenticação Microsoft.','https://dashcampcocred.streamlit.app',['Streamlit','SharePoint','MSAL']],
-    ['Sicoob Cocred','Dashboard de Demandas','Acompanhamento das demandas de produção entre cliente e agência.','https://dashcampnew.streamlit.app',['Streamlit','Operação']],
-    ['Sicoob Cocred','Login Cocred Dashboard','Versão do painel com controle de acesso por usuário.','https://dashboard-cocred-mbefdsn3dkfyxvvfzvle3v.streamlit.app',['Streamlit','Autenticação']]
-  ]]
-];
-document.getElementById('appgroups').innerHTML=apps.map(g=>`<div class="app-group"><h3>${esc(g[0])}</h3><div class="${g[1]}">${g[2].map(a=>`<div class="card"><div class="mini">${appIcon}<div><span class="k">${esc(a[0])}</span><h3>${esc(a[1])}</h3></div></div><p>${esc(a[2])}</p><div class="tags">${a[4].map(t=>`<span>${esc(t)}</span>`).join('')}</div><a class="go" href="${esc(a[3])}">Abrir app</a></div>`).join('')}</div></div>`).join('');
-
-/* repos */
-const gh='https://github.com/Tiagoribeirorp/';
-const repos=[
-  ['Async Report Generator','Arquitetura de microsserviços','Geração de relatórios assíncrona: API, workers em background, fila no RabbitMQ, cache no Redis e painel em tempo real.',['Node.js','React','MongoDB','Redis','RabbitMQ','Docker'],'Async-Report-Generator'],
-  ['Gerador de Conteúdo com IA','IA aplicada ao marketing','App que gera textos otimizados para SEO e para cada rede social, com tom, público, CTA e hashtags configuráveis e login.',['Python','Streamlit','OpenAI API'],'Gerador-de-Conteudo-com-IA'],
-  ['Desmatamento em Minas Gerais','Análise geoespacial','ETL e análise espacial dos municípios mineiros e dos focos de desmatamento, com reprojeção, cálculo de áreas e mapa de calor.',['Python','GeoPandas','Shapely','Jupyter'],'Analise_Desmatamento_MG'],
-  ['Dashboard de Campanhas Cocred','Integração com Microsoft 365','Painel em Streamlit que lê planilhas do SharePoint com autenticação MSAL para acompanhar campanhas.',['Python','Streamlit','MSAL','Pandas'],'dashcamp_cocred'],
-  ['T.E.C.H. Digital','Arquitetura de software','RPG narrativo com motores próprios de regras, narrativa e mundo. A IA entra só como camada opcional, nunca como dona do jogo.',['Godot','Arquitetura','Game design'],'TECH-Digital'],
-  ['FarmSystem','Produto web','Site para uma empresa de agricultura de precisão com drones, com cliente e servidor em TypeScript.',['React','TypeScript','Vite'],'farmsystem']
-];
-document.getElementById('repos').innerHTML=repos.map(r=>`<div class="card"><span class="k">${esc(r[1])}</span><h3>${esc(r[0])}</h3><p>${esc(r[2])}</p><div class="tags">${r[3].map(t=>`<span>${esc(t)}</span>`).join('')}</div><a class="go" href="${gh+esc(r[4])}">Ver no GitHub</a></div>`).join('');
-const more=[
-  ['Embeddings com Gemini','Python','Gemini-API-study-case'],
-  ['Carteira HD Bitcoin (testnet)','Node.js','Carteira-BTC'],
-  ['Modelagem de dados e-commerce','SQL','Modelagem'],
-  ['Data Site','React + Vite','Data_Site'],
-  ['Testes e QA ágil','QA','QADio1'],
-  ['Desafio Elixir','Elixir','Desafio-Elixir']
-];
-document.getElementById('more').innerHTML=more.map(m=>`<a href="${gh+esc(m[2])}"><b>${esc(m[0])}</b><span>${esc(m[1])}</span></a>`).join('');
-
-/* pipeline picture */
-const groups=[
-  {t:'Fontes',items:['APIs de mídia','SharePoint e Excel','Redes sociais','Bancos SQL']},
-  {t:'Processamento',items:['Python e Pandas','Pipelines ETL/ELT','Azure e Fabric','Databricks e AWS']},
-  {t:'Entrega',items:['Dashboards','APIs REST','Automação com IA','Relatórios']}
-];
-const flows=[
-  ['Campanhas de mídia',[0,1,0],'Dados das plataformas de mídia viram painéis de performance de campanhas para agência e clientes.',['Painel de performance por canal e campanha','Comparativo de investimento e resultado','Visão consolidada de mídia ON, OFF e orgânica']],
-  ['Planilhas do cliente',[1,0,0],'Planilhas no SharePoint lidas com autenticação Microsoft e transformadas em dashboards que o cliente atualiza sozinho.',['Dashboard que se atualiza quando a planilha muda','Controle de demandas entre cliente e agência','Acesso seguro com login Microsoft']],
-  ['Data warehouse',[3,2,3],'Bases relacionais integradas em pipelines no Azure e Microsoft Fabric, alimentando relatórios de BI.',['Modelo de dados único para toda a empresa','Relatórios de BI no Power BI','Cargas agendadas e monitoradas']],
-  ['Automação com IA',[0,0,2],'Dados e parâmetros de campanha usados por LLMs para gerar conteúdo e automatizar tarefas repetitivas.',['Conteúdo para redes sociais e SEO','Resumos automáticos de resultados','Rotinas que eliminam trabalho manual']]
-];
-const byOut=[
-  ['Painéis interativos de KPIs','Portal com login por cliente','Monitoramento em tempo real'],
-  ['API para integrar sistemas e plataformas','Extração automática de dados de terceiros','Endpoints que alimentam apps e painéis'],
-  ['Geração de conteúdo com LLMs','Classificação e resumo de dados','Rotinas que eliminam trabalho manual'],
-  ['Relatórios de BI no Power BI','Fechamentos e QBRs periódicos','Exportações automáticas para Excel']
-];
-const DUR=3600,SHOW=5200;let dn=null,tm=[];
-let hot=[0,1,0],cur=0,auto=null,focusK=null;
-const pop=document.getElementById('pop'),s=document.getElementById('pipesvg'),chips=document.getElementById('chips'),cap=document.getElementById('cap');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-chips.innerHTML=flows.map((f,i)=>`<button type="button" class="chip" data-f="${i}">${esc(f[0])}</button>`).join('');
-const label=()=>hot.map((h,g)=>groups[g].items[h]).join(' → ');
-const setCap=()=>{const f=cur>=0?flows[cur]:null;
-  cap.innerHTML=f?`<b>${esc(f[0])}.</b> ${esc(f[2])}`:`<b>Rota montada por você:</b> ${esc(label())}. <span>Clique em outra etapa para mudar o fluxo.</span>`;
-  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.f===cur)));};
-let t0=performance.now(),raf=0;
-const moveTok=()=>{const p=s.querySelector('#hotp'),c=s.querySelector('#tok');if(!p||!c)return 1;
-  const f=Math.min(1,(performance.now()-t0)/DUR),e=f<.5?2*f*f:1-((-2*f+2)**2)/2,pt=p.getPointAtLength(p.getTotalLength()*e);
-  c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('visibility','visible');return f;};
-const loop=()=>{cancelAnimationFrame(raf);const step=()=>{if(moveTok()<1)raf=requestAnimationFrame(step);};raf=requestAnimationFrame(step);};
-const draw=()=>{
-  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  const vert=W<600;const nodes=[];let out='';
-  if(!vert){
-    const gap=Math.max(56,W*.09),cw=(W-2-2*gap)/3,top=34,nh=Math.min(54,(H-top-3*14)/4),sp=(H-top-4*nh)/3;
-    groups.forEach((g,gi)=>{const x=1+gi*(cw+gap);out+=`<text x="${x}" y="16" fill="#b9c3dd" font-size="14" font-weight="600">${esc(g.t)}</text>`;
-      g.items.forEach((it,i)=>nodes.push({gi,i,x,y:top+i*(nh+sp),w:cw,h:nh,t:it}));});
-  }else{
-    const cw=(W-14)/2,nh=46,gh=24,blk=gh+2*nh+12,sp=(H-3*blk)/2;
-    groups.forEach((g,gi)=>{const y0=gi*(blk+sp);out+=`<text x="0" y="${y0+15}" fill="#b9c3dd" font-size="14" font-weight="600">${esc(g.t)}</text>`;
-      g.items.forEach((it,i)=>nodes.push({gi,i,x:1+(i%2)*(cw+12),y:y0+gh+Math.floor(i/2)*(nh+12),w:cw,h:nh,t:it}));});
-  }
-  const N=(gi,i)=>nodes.find(n=>n.gi===gi&&n.i===i);dn=Object.assign({W,H,vert},N(2,hot[2]));
-  const link=(a,b)=>{
-    if(!vert){const x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x,y2=b.y+b.h/2,m=(x1+x2)/2;return `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`;}
-    const x1=a.x+a.w/2,y1=a.y+a.h,x2=b.x+b.w/2,y2=b.y,m=(y1+y2)/2;return `M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}`;
-  };
-  let lines='';
-  for(let gi=0;gi<2;gi++)for(let a=0;a<4;a++)for(let b=0;b<4;b++){
-    if(vert&&!(a>=2&&b<2))continue;
-    const near=hot[gi]===a||hot[gi+1]===b;
-    lines+=`<path d="${link(N(gi,a),N(gi+1,b))}" fill="none" stroke="#8ea0d6" stroke-opacity="${near?.38:.16}" stroke-width="1.2"/>`;
-  }
-  const p1=link(N(0,hot[0]),N(1,hot[1])),p2=link(N(1,hot[1]),N(2,hot[2]));
-  lines+=`<path d="${p1}" fill="none" stroke="var(--mag)" stroke-width="2.6"/><path d="${p2}" fill="none" stroke="var(--mag)" stroke-width="2.6"/><path id="hotp" d="${p1} ${p2.replace('M','L')}" fill="none" stroke="none"/>`;
-  const fs=W<420?13:W<760?14:15;
-  const boxes=nodes.map(n=>{const on=hot[n.gi]===n.i,k=n.gi+'-'+n.i;
-    return `<g class="nd" data-k="${k}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${esc(groups[n.gi].t+': '+n.t)}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10" fill="${on?'#1b2f66':'#13285a'}" stroke="${on?'var(--mag)':'#3d5294'}" stroke-width="${on?2:1}"/><circle cx="${n.x+16}" cy="${n.y+n.h/2}" r="4" fill="${on?'var(--mag)':'#6f86c9'}"/><text x="${n.x+30}" y="${n.y+n.h/2+5}" fill="#fff" font-size="${fs}" font-weight="${on?600:500}" pointer-events="none">${esc(n.t)}</text></g>`;}).join('');
-  const tok=reduce?'':`<circle id="tok" class="tok" r="6" fill="#fff" stroke="var(--mag)" stroke-width="3" pointer-events="none" visibility="hidden"/>`;
-  s.innerHTML=out+lines+tok+boxes;
-  moveTok();
-  if(focusK){const el=s.querySelector(`[data-k="${focusK}"]`);el&&el.focus({preventScroll:true});focusK=null;}
-};
-const clear=()=>{tm.forEach(clearTimeout);tm=[];};
-const hidePop=()=>{pop.classList.remove('on');tm.push(setTimeout(()=>{pop.hidden=true;},360));};
-const place=()=>{if(!dn||pop.hidden)return;const ph=pop.offsetHeight,g=12;
-  let w=dn.vert?dn.W:Math.max(dn.w,280),x=dn.vert?0:Math.min(dn.x,dn.W-w),y=dn.y+dn.h+g;
-  if(y+ph>dn.H+8)y=dn.y-ph-g;if(y<0)y=Math.max(0,dn.H-ph);
-  pop.style.left=x+'px';pop.style.top=y+'px';pop.style.width=w+'px';};
-const showPop=()=>{const f=cur>=0?flows[cur]:null,items=f?f[3]:byOut[hot[2]];
-  pop.innerHTML=`<button type="button" class="x" aria-label="Fechar">×</button><h4>O que dá para construir</h4><div class="rt">${esc(f?f[0]:label())}</div><ul>${items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="tm"></div>`;
-  pop.style.setProperty('--t',SHOW+'ms');pop.hidden=false;place();
-  requestAnimationFrame(()=>requestAnimationFrame(()=>pop.classList.add('on')));};
-const run=(isAuto)=>{clear();pop.classList.remove('on');pop.hidden=true;t0=performance.now();draw();if(!reduce)loop();
-  tm.push(setTimeout(()=>{showPop();
-    tm.push(setTimeout(()=>{hidePop();
-      if(isAuto)tm.push(setTimeout(()=>pick((cur+1)%flows.length,true),700));
-    },SHOW));
-  },reduce?300:DUR));};
-let autoOn=!reduce;
-const stopAuto=()=>{autoOn=false;};
-const pick=(i,isAuto)=>{cur=i;hot=flows[i][1].slice();setCap();run(isAuto&&autoOn);};
-chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;stopAuto();pick(+c.dataset.f,false);});
-const choose=g=>{const [gi,i]=g.dataset.k.split('-').map(Number);stopAuto();hot[gi]=i;
-  const m=flows.findIndex(f=>f[1].every((v,j)=>v===hot[j]));cur=m;setCap();run(false);};
-s.addEventListener('click',e=>{const g=e.target.closest('.nd');if(g)choose(g);});
-s.addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();focusK=g.dataset.k;choose(g);}});
-pop.addEventListener('click',e=>{if(e.target.closest('.x')){clear();stopAuto();hidePop();}});
-pick(0,true);
-const ro=new ResizeObserver(()=>{draw();place();});ro.observe(s);
-document.fonts&&document.fonts.ready.then(draw);
-}
-</script>
-</body>
+    <script src="js/main.js"></script>
+  </body>
 </html>

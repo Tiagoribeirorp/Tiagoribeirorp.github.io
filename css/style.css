@@ -1,0 +1,746 @@
+/* =========================================================
+   Tiago Ribeiro · estilos do site
+   Paleta: azul oxford (#0b1f4b), branco e magenta (#e0115f)
+   Tipografia: Red Hat Display (títulos) + Red Hat Text (texto)
+   ========================================================= */
+
+/* ---------- Variáveis de cor e tema (claro/escuro) ---------- */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #070f26);
+  --ink: light-dark(#0d1530, #e9edf7);
+  --soft: light-dark(#4a5470, #a9b3cc);
+  --band: #0b1f4b;
+  --panel: light-dark(#f3f5fa, #0e1b3d);
+  --line: light-dark(#d9deea, #22305a);
+  --mag: #e0115f;
+  --magtxt: light-dark(#c20d51, #ff5c95);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: 24px;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.6 "Red Hat Text",
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+a {
+  color: var(--magtxt);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+  font-family: "Red Hat Display", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(30px, 4vw, 44px);
+}
+h3 {
+  font-size: 20px;
+  line-height: 1.2;
+}
+p {
+  margin: 0;
+}
+
+/* ---------- Layout geral ---------- */
+.band {
+  padding-block: clamp(36px, 5vw, 72px);
+  padding-left: max(5vw, 16px);
+  padding-right: max(5vw, 16px);
+}
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* ---------- Cabeçalho e navegação ---------- */
+.hero {
+  background: var(--band);
+  color: #fff;
+  padding-top: 20px;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-bottom: clamp(28px, 4vw, 56px);
+}
+.logo {
+  font:
+    800 18px "Red Hat Display",
+    sans-serif;
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo i {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--mag);
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 14px;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.links a {
+  color: #d6ddf0;
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 15px;
+}
+.links a:hover,
+.links a:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px 56px;
+  align-items: end;
+}
+.top h1 {
+  font-size: clamp(48px, 8vw, 96px);
+  line-height: 0.95;
+}
+.role {
+  font:
+    600 clamp(18px, 2vw, 22px) / 1.3 "Red Hat Display",
+    sans-serif;
+  color: #ff8fb6;
+  margin-top: 14px;
+}
+.lead {
+  color: #d6ddf0;
+  font-size: 17px;
+  max-width: 60ch;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+.btn.p {
+  background: var(--mag);
+  border-color: var(--mag);
+}
+.btn:hover,
+.btn:focus-visible {
+  border-color: #fff;
+}
+
+/* ---------- Pipeline interativa ---------- */
+.flows {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.fl {
+  color: #b9c3dd;
+  font-size: 15px;
+  font-weight: 500;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  font:
+    500 15px "Red Hat Text",
+    sans-serif;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.chip:hover {
+  border-color: #fff;
+}
+.chip[aria-pressed="true"] {
+  background: var(--mag);
+  border-color: var(--mag);
+}
+.chip:focus-visible {
+  outline: 2px solid #ff8fb6;
+  outline-offset: 2px;
+}
+.fig {
+  position: relative;
+  min-height: 360px;
+  margin-top: 20px;
+}
+.nd {
+  cursor: pointer;
+  outline: none;
+}
+.nd[aria-pressed="false"]:hover rect {
+  stroke: #9fb0e6;
+}
+.nd:focus-visible rect {
+  stroke: #ff8fb6;
+  stroke-width: 2.5;
+}
+
+/* ---------- Popup "O que dá para construir" ---------- */
+.pop {
+  position: absolute;
+  z-index: 2;
+  background: #fff;
+  color: #0d1530;
+  border-radius: 14px;
+  padding: 16px 18px 18px;
+  box-shadow: 0 14px 34px rgba(3, 8, 26, 0.45);
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
+  overflow: hidden;
+}
+.pop.on {
+  opacity: 1;
+  transform: none;
+}
+.pop h4 {
+  margin: 0 30px 2px 0;
+  font:
+    700 17px/1.25 "Red Hat Display",
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.pop .rt {
+  font-size: 13px;
+  color: #4a5470;
+  margin-bottom: 10px;
+}
+.pop ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+}
+.pop li {
+  display: flex;
+  gap: 9px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.pop li::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: var(--mag);
+}
+.pop .x {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  color: #4a5470;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.pop .x:hover,
+.pop .x:focus-visible {
+  color: #0d1530;
+  background: #f0f2f8;
+}
+.pop .tm {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  width: 100%;
+  background: var(--mag);
+  transform-origin: left;
+  transform: scaleX(1);
+}
+.pop.on .tm {
+  transform: scaleX(0);
+  transition: transform var(--t, 5s) linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop {
+    transition: none;
+  }
+  .pop.on .tm {
+    transition: none;
+  }
+}
+.cap {
+  margin-top: 18px;
+  color: #d6ddf0;
+  font-size: 16px;
+  min-height: 3.2em;
+  max-width: 80ch;
+}
+.cap b {
+  color: #fff;
+}
+.cap span {
+  color: #b9c3dd;
+}
+.fig > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.fig text {
+  font-family: "Red Hat Text", sans-serif;
+}
+
+/* ---------- Números de destaque ---------- */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10em, 1fr));
+  gap: 0;
+  margin-top: clamp(28px, 4vw, 48px);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.facts div {
+  padding: 18px 16px 0 0;
+}
+.facts b {
+  display: block;
+  font:
+    700 clamp(30px, 4vw, 42px) / 1 "Red Hat Display",
+    sans-serif;
+  color: #fff;
+  white-space: nowrap;
+}
+.facts span {
+  color: #b9c3dd;
+  font-size: 15px;
+}
+
+/* ---------- Títulos de seção e resumo profissional ---------- */
+.sec-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 16px 56px;
+  align-items: end;
+  margin-bottom: 32px;
+}
+.sec-head p {
+  color: var(--soft);
+  font-size: 17px;
+  max-width: 62ch;
+}
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 32px 56px;
+}
+.about .txt p + p {
+  margin-top: 14px;
+}
+.about .txt p {
+  font-size: 17px;
+  max-width: 62ch;
+}
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.pill {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+}
+.pill h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.pill svg {
+  flex: none;
+}
+.pill p {
+  color: var(--soft);
+  font-size: 15.5px;
+}
+
+/* ---------- Trajetória (linha do tempo) ---------- */
+.tl {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px clamp(14px, 2vw, 24px);
+  background: var(--panel);
+}
+.years,
+.row {
+  display: grid;
+  grid-template-columns: 15em minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+.years {
+  margin-bottom: 6px;
+}
+.ticks {
+  position: relative;
+  height: 20px;
+  font-size: 13px;
+  color: var(--soft);
+}
+.ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.row {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.row .who b {
+  display: block;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.row .who span {
+  color: var(--soft);
+  font-size: 14px;
+}
+.track {
+  position: relative;
+  height: 28px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(10% - 1px),
+    var(--line) calc(10% - 1px) 10%
+  );
+}
+.bar {
+  position: absolute;
+  top: 4px;
+  height: 20px;
+  border-radius: 5px;
+  background: var(--band);
+}
+:root[data-theme="dark"] .bar {
+  background: #6f86c9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bar {
+    background: #6f86c9;
+  }
+}
+.bar.now,
+:root .bar.now {
+  background: var(--mag) !important;
+}
+.bar em {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 0;
+  line-height: 20px;
+  font-size: 13px;
+  font-style: normal;
+  color: var(--soft);
+  white-space: nowrap;
+}
+.bar.r em {
+  left: auto;
+  right: calc(100% + 8px);
+}
+
+/* ---------- Cards de apps e projetos ---------- */
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.mini .k {
+  display: block;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bg);
+}
+.card .k {
+  font-size: 14px;
+  color: var(--soft);
+  font-weight: 500;
+}
+.card p {
+  color: var(--soft);
+  font-size: 15.5px;
+  flex: 1;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tags span {
+  font-size: 13px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.card a.go {
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.apps {
+  background: var(--panel);
+  border-block: 1px solid var(--line);
+}
+.app-group + .app-group {
+  margin-top: 28px;
+}
+.app-group h3 {
+  margin-bottom: 12px;
+  font-size: 18px;
+  color: var(--soft);
+  font-weight: 600;
+}
+.mini {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mini svg {
+  flex: none;
+}
+.note {
+  font-size: 14px;
+  color: var(--soft);
+  margin-top: 16px;
+}
+.more {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 24px;
+}
+.more a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+}
+.more a span {
+  color: var(--soft);
+  font-size: 14px;
+  text-align: right;
+}
+.more a:hover b,
+.more a:focus-visible b {
+  color: var(--magtxt);
+}
+
+/* ---------- Formação e certificações ---------- */
+.edu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px 56px;
+}
+.list div {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.list b {
+  font-weight: 600;
+}
+.list span {
+  color: var(--soft);
+  font-size: 15px;
+  white-space: nowrap;
+}
+.list small {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+/* ---------- Rodapé e contato ---------- */
+footer {
+  background: var(--band);
+  color: #fff;
+}
+footer .top {
+  align-items: start;
+}
+footer h2 {
+  color: #fff;
+}
+footer p {
+  color: #d6ddf0;
+  margin-top: 12px;
+  font-size: 17px;
+}
+.contact a {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+.contact a span {
+  color: #b9c3dd;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.contact a:hover span,
+.contact a:focus-visible span {
+  color: #ff8fb6;
+}
+.copy {
+  margin-top: 40px;
+  color: #8f9bbb;
+  font-size: 14px;
+}
+
+/* ---------- Acessibilidade ---------- */
+a:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid #ff8fb6;
+  outline-offset: 2px;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid3,
+  .more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .about,
+  .sec-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .top,
+  .edu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .years,
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .years .sp {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .grid3,
+  .grid4,
+  .more,
+  .pillars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fig {
+    min-height: 600px;
+  }
+  .links a {
+    padding: 10px 8px;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tok {
+    display: none;
+  }
+}

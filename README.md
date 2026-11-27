@@ -23,11 +23,20 @@ Profissional de dados com atuação de ponta a ponta: integro fontes, construo p
 
 ## Sobre o código
 
-O site é uma única página estática (`index.html`), sem frameworks nem etapa de build:
+Site estático, sem frameworks nem etapa de build, organizado por tecnologia:
+
+```
+.
+├── index.html      # estrutura e conteúdo da página
+├── css/
+│   └── style.css   # cores, tipografia, layout e responsivo
+└── js/
+    └── main.js     # dados das seções e a pipeline interativa
+```
 
 - HTML, CSS e JavaScript puros
-- Diagrama da pipeline desenhado em SVG, redimensionado com `ResizeObserver`
-- Tema claro e escuro automático, layout responsivo para celular
+- Diagrama da pipeline desenhado em SVG e redimensionado com `ResizeObserver`
+- Tema claro e escuro automático e layout responsivo para celular
 - Respeita a preferência do sistema por menos animação (`prefers-reduced-motion`)
 
 Para rodar localmente, basta abrir o `index.html` no navegador.
